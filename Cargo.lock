@@ -1490,6 +1490,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "effectcraft-android"
+version = "0.24.1"
+dependencies = [
+ "cpal",
+ "effectcraft-engine",
+ "effectcraft-host",
+ "effectcraft-ui-egui",
+ "eframe",
+ "log",
+ "winit",
+]
+
+[[package]]
 name = "effectcraft-automation"
 version = "0.24.1"
 dependencies = [
