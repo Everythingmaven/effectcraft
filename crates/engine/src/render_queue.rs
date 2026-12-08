@@ -757,6 +757,14 @@ impl Session {
                     }
                 }
             }
+            for update in &updates {
+                if let ItemUpdate::Finished { id, status: RenderStatus::Done, output: Some(path), .. } = update
+                    && let Some(item) = p.render_queue.iter().find(|item| item.id == *id)
+                    && let Err(error) = self.services.render_written(path, item.output.format.is_sequence())
+                {
+                    self.events.push(Event::Toast { message: error.to_string(), error: true });
+                }
+            }
             self.bump();
         }
         let mut completed = None;

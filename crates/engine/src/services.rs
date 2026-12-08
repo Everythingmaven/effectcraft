@@ -15,6 +15,10 @@ pub trait Services: Send + Sync {
         Ok(bytes)
     }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()>;
+    /// A streaming render finished writing its output.
+    fn render_written(&self, _path: &str, _sequence: bool) -> std::io::Result<()> {
+        Ok(())
+    }
     /// Whether a file exists (the background footage check after open).
     fn exists(&self, path: &str) -> bool {
         std::path::Path::new(path).exists()
